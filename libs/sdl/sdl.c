@@ -610,7 +610,12 @@ DEFINE_PRIM(_VOID, set_live_resize_callback, _FUN(_VOID, _NO_ARG));
 
 // Window
 
+#define HL_WINDOW_NO_ACTIVATE 0x08000000
+
 HL_PRIM SDL_Window *HL_NAME(win_create_ex)(int x, int y, int width, int height, int sdlFlags) {
+	bool background = (sdlFlags & HL_WINDOW_NO_ACTIVATE) != 0 && (sdlFlags & SDL_WINDOW_HIDDEN) == 0;
+	sdlFlags &= ~HL_WINDOW_NO_ACTIVATE;
+	// force window to match device resolution on mobile
 	if ((sdlFlags & (
 #ifdef HL_MAC
 		SDL_WINDOW_METAL |
@@ -619,9 +624,22 @@ HL_PRIM SDL_Window *HL_NAME(win_create_ex)(int x, int y, int width, int height, 
 		sdlFlags |= SDL_WINDOW_OPENGL;
 	}
 
-#ifdef HL_MOBILE
+#ifndef HL_WIN
+	char *prevActivate = NULL;
+	if( background ) {
+		const char *h = SDL_GetHint(SDL_HINT_WINDOW_ACTIVATE_WHEN_SHOWN);
+		prevActivate = h ? SDL_strdup(h) : NULL;
+		SDL_SetHint(SDL_HINT_WINDOW_ACTIVATE_WHEN_SHOWN, "0");
+	}
+#endif
+
+#ifdef	HL_MOBILE
 	SDL_Window *win = SDL_CreateWindow("", width, height, SDL_WINDOW_BORDERLESS | (SDL_WindowFlags)sdlFlags);
 #else
+#	ifdef HL_WIN
+	if( background )
+		sdlFlags |= SDL_WINDOW_HIDDEN;
+#	endif
 	SDL_PropertiesID props = SDL_CreateProperties();
 	SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, "");
 	SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, width);
@@ -662,9 +680,25 @@ HL_PRIM SDL_Window *HL_NAME(win_create_ex)(int x, int y, int width, int height, 
 	SDL_Window *win = SDL_CreateWindowWithProperties(props);
 	SDL_DestroyProperties(props);
 #endif
-
-#ifdef HL_WIN
-	if ((SDL_GetWindowFlags(win) & SDL_WINDOW_INPUT_FOCUS) == 0) {
+#ifndef HL_WIN
+	if( background ) {
+		SDL_SetHint(SDL_HINT_WINDOW_ACTIVATE_WHEN_SHOWN, prevActivate);
+		SDL_free(prevActivate);
+	}
+#endif
+#	ifdef HL_WIN
+#	ifndef HL_MOBILE
+	if( background ) {
+		HWND wnd = (HWND)SDL_GetPointerProperty(SDL_GetWindowProperties(win), SDL_PROP_WINDOW_WIN32_HWND_POINTER, NULL);
+		HWND fg = GetForegroundWindow();
+		SDL_SetBooleanProperty(SDL_GetWindowProperties(win), "hl.background", true);
+		SetWindowPos(wnd, fg ? fg : HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE|SWP_SHOWWINDOW);
+		SDL_StartTextInput(win);
+		return win;
+	}
+#	endif
+	// force window to show even if the debugger force process windows to be hidden
+	if( (SDL_GetWindowFlags(win) & SDL_WINDOW_INPUT_FOCUS) == 0 ) {
 		SDL_HideWindow(win);
 		SDL_ShowWindow(win);
 	}
@@ -789,12 +823,28 @@ HL_PRIM void HL_NAME(win_set_max_size)(SDL_Window *win, int width, int height) {
 	SDL_SetWindowMaximumSize(win, width, height);
 }
 
-HL_PRIM void HL_NAME(win_set_maximized)(SDL_Window *win, bool maximize) {
+HL_PRIM void HL_NAME(win_set_maximized)(SDL_Window* win, bool maximize) {
+#ifdef HL_WIN
+	HWND wnd = (HWND)SDL_GetPointerProperty(SDL_GetWindowProperties(win), SDL_PROP_WINDOW_WIN32_HWND_POINTER, NULL);
+	HWND fg = GetForegroundWindow();
+	bool inactive = SDL_GetBooleanProperty(SDL_GetWindowProperties(win), "hl.background", false) && fg && fg != wnd;
+	LONG exStyle = GetWindowLong(wnd, GWL_EXSTYLE);
+	if( inactive )
+		SetWindowLong(wnd, GWL_EXSTYLE, exStyle | WS_EX_NOACTIVATE);
+#endif
 	if (maximize) {
 		SDL_MaximizeWindow(win);
 	} else {
 		SDL_RestoreWindow(win);
 	}
+#ifdef HL_WIN
+	if( inactive ) {
+		SetWindowLong(wnd, GWL_EXSTYLE, exStyle);
+		if( GetForegroundWindow() == wnd )
+			SetForegroundWindow(fg);
+		SetWindowPos(wnd, fg, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE);
+	}
+#endif
 }
 
 HL_PRIM bool HL_NAME(win_maximized)(SDL_Window *win) {
