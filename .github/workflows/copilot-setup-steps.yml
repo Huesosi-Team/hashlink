@@ -42,7 +42,6 @@ jobs:
             liburing-dev \
             libuv1-dev \
             libvulkan-dev \
-            libvorbis-dev \
             libwayland-dev \
             libx11-dev \
             libxcursor-dev \

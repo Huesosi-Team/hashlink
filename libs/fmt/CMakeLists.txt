@@ -1,5 +1,5 @@
-set(MINIMP3_INCLUDE_DIR ${INCLUDES_BASE_DIR}/minimp3)
 set(MIKKTSPACE_INCLUDE_DIR ${INCLUDES_BASE_DIR}/mikktspace)
+set(SDL_SOUND_DIR ${INCLUDES_BASE_DIR}/sdl-sound)
 
 add_library(fmt.hdll
     fmt.c
@@ -7,35 +7,53 @@ add_library(fmt.hdll
     dxt.c
     mikkt.c
     ${MIKKTSPACE_INCLUDE_DIR}/mikktspace.c
+    ${SDL_SOUND_DIR}/src/SDL_sound.c
+    ${SDL_SOUND_DIR}/src/SDL_sound_aiff.c
+    ${SDL_SOUND_DIR}/src/SDL_sound_au.c
+    ${SDL_SOUND_DIR}/src/SDL_sound_flac.c
+    ${SDL_SOUND_DIR}/src/SDL_sound_modplug.c
+    ${SDL_SOUND_DIR}/src/SDL_sound_mp3.c
+    ${SDL_SOUND_DIR}/src/SDL_sound_raw.c
+    ${SDL_SOUND_DIR}/src/SDL_sound_shn.c
+    ${SDL_SOUND_DIR}/src/SDL_sound_voc.c
+    ${SDL_SOUND_DIR}/src/SDL_sound_vorbis.c
+    ${SDL_SOUND_DIR}/src/SDL_sound_wav.c
+    ${SDL_SOUND_DIR}/src/libmodplug/fastmix.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_669.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_amf.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_ams.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_dbm.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_dmf.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_dsm.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_far.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_gdm.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_it.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_mdl.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_med.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_mod.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_mt2.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_mtm.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_okt.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_psm.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_ptm.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_s3m.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_stm.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_ult.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_umx.c
+    ${SDL_SOUND_DIR}/src/libmodplug/load_xm.c
+    ${SDL_SOUND_DIR}/src/libmodplug/mmcmp.c
+    ${SDL_SOUND_DIR}/src/libmodplug/modplug.c
+    ${SDL_SOUND_DIR}/src/libmodplug/snd_dsp.c
+    ${SDL_SOUND_DIR}/src/libmodplug/snd_flt.c
+    ${SDL_SOUND_DIR}/src/libmodplug/snd_fx.c
+    ${SDL_SOUND_DIR}/src/libmodplug/sndfile.c
+    ${SDL_SOUND_DIR}/src/libmodplug/sndmix.c
 )
 
 if (WIN32)
-    set(VORBIS_INCLUDE_DIR ${INCLUDES_BASE_DIR}/vorbis)
     set(ZLIB_INCLUDE_DIRS ${INCLUDES_BASE_DIR}/zlib)
 
     target_sources(fmt.hdll PRIVATE
-        ${INCLUDES_BASE_DIR}/vorbis/bitrate.c
-        ${INCLUDES_BASE_DIR}/vorbis/bitwise.c
-        ${INCLUDES_BASE_DIR}/vorbis/block.c
-        ${INCLUDES_BASE_DIR}/vorbis/codebook.c
-        ${INCLUDES_BASE_DIR}/vorbis/envelope.c
-        ${INCLUDES_BASE_DIR}/vorbis/floor0.c
-        ${INCLUDES_BASE_DIR}/vorbis/floor1.c
-        ${INCLUDES_BASE_DIR}/vorbis/framing.c
-        ${INCLUDES_BASE_DIR}/vorbis/info.c
-        ${INCLUDES_BASE_DIR}/vorbis/lookup.c
-        ${INCLUDES_BASE_DIR}/vorbis/lpc.c
-        ${INCLUDES_BASE_DIR}/vorbis/lsp.c
-        ${INCLUDES_BASE_DIR}/vorbis/mapping0.c
-        ${INCLUDES_BASE_DIR}/vorbis/mdct.c
-        ${INCLUDES_BASE_DIR}/vorbis/psy.c
-        ${INCLUDES_BASE_DIR}/vorbis/registry.c
-        ${INCLUDES_BASE_DIR}/vorbis/res0.c
-        ${INCLUDES_BASE_DIR}/vorbis/sharedbook.c
-        ${INCLUDES_BASE_DIR}/vorbis/smallft.c
-        ${INCLUDES_BASE_DIR}/vorbis/synthesis.c
-        ${INCLUDES_BASE_DIR}/vorbis/vorbisfile.c
-        ${INCLUDES_BASE_DIR}/vorbis/window.c
         ${INCLUDES_BASE_DIR}/zlib/adler32.c
         ${INCLUDES_BASE_DIR}/zlib/crc32.c
         ${INCLUDES_BASE_DIR}/zlib/deflate.c
@@ -45,61 +63,8 @@ if (WIN32)
         ${INCLUDES_BASE_DIR}/zlib/trees.c
         ${INCLUDES_BASE_DIR}/zlib/zutil.c
     )
-elseif(DOWNLOAD_DEPENDENCIES)
-    find_package(ZLIB REQUIRED)
-
-    ExternalProject_Add(libogg
-        URL https://github.com/xiph/ogg/releases/download/v1.3.6/libogg-1.3.6.tar.gz
-        URL_HASH SHA256=83e6704730683d004d20e21b8f7f55dcb3383cdf84c0daedf30bde175f774638
-        CMAKE_ARGS
-            ${CMAKE_COMMON_DEP_ARGS}
-            -DCMAKE_INSTALL_LIBDIR=lib
-        BUILD_BYPRODUCTS <INSTALL_DIR>/lib/libogg.a
-    )
-    ExternalProject_Get_Property(libogg INSTALL_DIR)
-    set(OGG_INSTALL_DIR ${INSTALL_DIR})
-
-    set(OGG_LIBRARY ${OGG_INSTALL_DIR}/lib/libogg.a)
-    set(OGG_INCLUDE_DIR ${OGG_INSTALL_DIR}/${CMAKE_INSTALL_INCLUDEDIR})
-
-    ExternalProject_Add(libvorbis
-        URL https://github.com/xiph/vorbis/releases/download/v1.3.7/libvorbis-1.3.7.tar.xz
-        URL_HASH SHA256=b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b
-        CMAKE_ARGS
-            ${CMAKE_COMMON_DEP_ARGS}
-            -DOGG_LIBRARY=${OGG_LIBRARY}
-            -DOGG_INCLUDE_DIR=${OGG_INCLUDE_DIR}
-            -DCMAKE_INSTALL_LIBDIR=lib
-            -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-        BUILD_BYPRODUCTS
-            <INSTALL_DIR>/lib/libvorbis.a
-            <INSTALL_DIR>/lib/libvorbisfile.a
-    )
-    add_dependencies(libvorbis libogg)
-    ExternalProject_Get_Property(libvorbis INSTALL_DIR)
-    set(VORBIS_INSTALL_DIR ${INSTALL_DIR})
-
-    add_library(ogg STATIC IMPORTED)
-    set_target_properties(ogg PROPERTIES IMPORTED_LOCATION ${OGG_LIBRARY})
-
-    add_library(vorbis STATIC IMPORTED)
-    set_target_properties(vorbis PROPERTIES IMPORTED_LOCATION ${VORBIS_INSTALL_DIR}/lib/libvorbis.a)
-    add_library(vorbisfile STATIC IMPORTED)
-    set_target_properties(vorbisfile PROPERTIES IMPORTED_LOCATION ${VORBIS_INSTALL_DIR}/lib/libvorbisfile.a)
-
-    set(VORBIS_INCLUDE_DIR ${VORBIS_INSTALL_DIR}/${CMAKE_INSTALL_INCLUDEDIR} ${OGG_INCLUDE_DIR})
-    set(OGGVORBIS_LIBRARIES vorbisfile vorbis ogg)
-
-    add_dependencies(vorbisfile libvorbis)
-    add_dependencies(vorbis libvorbis)
-    add_dependencies(ogg libogg)
 else()
     find_package(ZLIB REQUIRED)
-
-    find_package(OggVorbis QUIET)
-    if(NOT OGGVORBIS_FOUND)
-        pkg_check_modules(OGGVORBIS REQUIRED vorbis vorbisenc vorbisfile)
-    endif()
 endif()
 
 # --- SDL3 & SDL3_image ---
@@ -169,17 +134,26 @@ target_include_directories(fmt.hdll
     PRIVATE
     ${ZLIB_INCLUDE_DIRS}
     ${SDL3_IMAGE_INCLUDE_DIRS}
-    ${VORBIS_INCLUDE_DIR}
-    ${MINIMP3_INCLUDE_DIR}
     ${MIKKTSPACE_INCLUDE_DIR}
+    ${SDL_SOUND_DIR}/include
+    ${SDL_SOUND_DIR}/src
+)
+
+target_compile_definitions(fmt.hdll
+    PRIVATE
+    SOUND_SUPPORTS_MIDI=0
+    SOUND_SUPPORTS_COREAUDIO=0
 )
 
 target_link_libraries(fmt.hdll
     libhl
     ${ZLIB_LIBRARIES}
     ${SDL3_IMAGE_LIBRARIES}
-    ${OGGVORBIS_LIBRARIES}
 )
+
+if(UNIX)
+    target_link_libraries(fmt.hdll m)
+endif()
 
 install(
     TARGETS

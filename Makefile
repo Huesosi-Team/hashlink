@@ -42,9 +42,11 @@ STD = src/std/array.o src/std/buffer.o src/std/bytes.o src/std/cast.o src/std/da
 
 HL_OBJ = src/code.o src/jit.o src/jit_emit.o src/jit_regs.o src/jit_x86_64.o src/jit_dump.o src/main.o src/module.o src/reload.o src/debugger.o src/profile.o
 
-FMT_CPPFLAGS = -I include/mikktspace -I include/minimp3
+FMT_CPPFLAGS = -I include/mikktspace -I include/sdl-sound/include -I include/sdl-sound/src -DSOUND_SUPPORTS_MIDI=0 -DSOUND_SUPPORTS_COREAUDIO=0
 
-FMT = libs/fmt/fmt.o libs/fmt/sha1.o include/mikktspace/mikktspace.o libs/fmt/mikkt.o libs/fmt/dxt.o
+FMT = libs/fmt/fmt.o libs/fmt/sha1.o include/mikktspace/mikktspace.o libs/fmt/mikkt.o libs/fmt/dxt.o \
+	include/sdl-sound/src/SDL_sound.o include/sdl-sound/src/SDL_sound_aiff.o include/sdl-sound/src/SDL_sound_au.o include/sdl-sound/src/SDL_sound_flac.o include/sdl-sound/src/SDL_sound_modplug.o include/sdl-sound/src/SDL_sound_mp3.o include/sdl-sound/src/SDL_sound_raw.o include/sdl-sound/src/SDL_sound_shn.o include/sdl-sound/src/SDL_sound_voc.o include/sdl-sound/src/SDL_sound_vorbis.o include/sdl-sound/src/SDL_sound_wav.o \
+	include/sdl-sound/src/libmodplug/fastmix.o include/sdl-sound/src/libmodplug/load_669.o include/sdl-sound/src/libmodplug/load_amf.o include/sdl-sound/src/libmodplug/load_ams.o include/sdl-sound/src/libmodplug/load_dbm.o include/sdl-sound/src/libmodplug/load_dmf.o include/sdl-sound/src/libmodplug/load_dsm.o include/sdl-sound/src/libmodplug/load_far.o include/sdl-sound/src/libmodplug/load_gdm.o include/sdl-sound/src/libmodplug/load_it.o include/sdl-sound/src/libmodplug/load_mdl.o include/sdl-sound/src/libmodplug/load_med.o include/sdl-sound/src/libmodplug/load_mod.o include/sdl-sound/src/libmodplug/load_mt2.o include/sdl-sound/src/libmodplug/load_mtm.o include/sdl-sound/src/libmodplug/load_okt.o include/sdl-sound/src/libmodplug/load_psm.o include/sdl-sound/src/libmodplug/load_ptm.o include/sdl-sound/src/libmodplug/load_s3m.o include/sdl-sound/src/libmodplug/load_stm.o include/sdl-sound/src/libmodplug/load_ult.o include/sdl-sound/src/libmodplug/load_umx.o include/sdl-sound/src/libmodplug/load_xm.o include/sdl-sound/src/libmodplug/mmcmp.o include/sdl-sound/src/libmodplug/modplug.o include/sdl-sound/src/libmodplug/snd_dsp.o include/sdl-sound/src/libmodplug/snd_flt.o include/sdl-sound/src/libmodplug/snd_fx.o include/sdl-sound/src/libmodplug/sndfile.o include/sdl-sound/src/libmodplug/sndmix.o
 
 SDL = libs/sdl/sdl.o libs/sdl/gl.o
 
@@ -283,7 +285,7 @@ $(HL) $(HLC):
 	$(HDLL_LINK) $(USE_LIBHL_LDFLAGS) $(HDLL_LDFLAGS) $($*_LDFLAGS) -shared $^ $($*_LDLIBS) -o $@
 
 $(FMT): CPPFLAGS += $(FMT_CPPFLAGS)
-fmt_LDLIBS = -lz -lSDL3 -lSDL3_image -lvorbisfile -lm
+fmt_LDLIBS = -lz -lSDL3 -lSDL3_image -lm
 fmt.hdll: $(FMT) $(LIBHL)
 
 $(SDL): CPPFLAGS += $(SDL_CPPFLAGS)

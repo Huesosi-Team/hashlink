@@ -23,7 +23,6 @@ sudo apt-get install --no-install-recommends -y \
   libsdl3-dev \
   libturbojpeg-dev \
   libuv1-dev \
-  libvorbis-dev \
   libsqlite3-dev
 ```
 

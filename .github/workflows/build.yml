@@ -74,7 +74,6 @@ jobs:
               libavif-dev${SUFFIX} \
               libjxl-dev${SUFFIX} \
               libuv1-dev${SUFFIX} \
-              libvorbis-dev${SUFFIX} \
               libsqlite3-dev${SUFFIX} \
               pkg-config \
               ${EXTRA_APT_PKGS}
@@ -595,8 +594,7 @@ jobs:
           cmake pkg-config \
           libpng-dev${SUFFIX} libjpeg-dev${SUFFIX} libwebp-dev${SUFFIX} \
           libtiff-dev${SUFFIX} libavif-dev${SUFFIX} libjxl-dev${SUFFIX} \
-          zlib1g${SUFFIX} libogg0${SUFFIX} libvorbis0a${SUFFIX} \
-          libvorbisfile3${SUFFIX} libvorbisenc2${SUFFIX} libsqlite3-0${SUFFIX} \
+          zlib1g${SUFFIX} libsqlite3-0${SUFFIX} \
           libmbedtls14t64${SUFFIX} libx11-dev libxext-dev libxrandr-dev \
           libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev \
           libxkbcommon-dev libdrm-dev libgbm-dev libgl1-mesa-dev \
@@ -632,7 +630,7 @@ jobs:
       run: |
         brew update
         if [ "${{ matrix.build_system }}" == "make" ]; then
-          brew install libvorbis sqlite mbedtls sdl3 sdl3_image
+          brew install sqlite mbedtls sdl3 sdl3_image
         else
           brew install sdl3 sdl3_image
         fi
