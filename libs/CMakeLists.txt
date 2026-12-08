@@ -73,6 +73,11 @@ if(WITH_OPENAL)
     add_subdirectory(openal)
 endif()
 
+option(WITH_OPUS "Build opus.hdll." ON)
+if(WITH_OPUS)
+    add_subdirectory(opus)
+endif()
+
 option(WITH_SDL "Build sdl.hdll." ON)
 if(WITH_SDL)
     add_subdirectory(sdl)

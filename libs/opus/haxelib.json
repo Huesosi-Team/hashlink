@@ -1,0 +1,9 @@
+{
+	"name" : "hlopus",
+	"url" : "https://github.com/Huesosi-Team/hashlink/tree/master/libs/opus",
+	"license" : "MIT",
+	"contributors" : [],
+	"description" : "Opus decoding for Haxe/HL, based on hxopus (libopus + opusfile + libogg).",
+	"version" : "1.0.0",
+	"releasenote" : ""
+}

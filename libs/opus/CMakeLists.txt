@@ -1,0 +1,186 @@
+add_library(opus.hdll
+    hlopus.c
+    ${INCLUDES_BASE_DIR}/opus/celt/bands.c
+    ${INCLUDES_BASE_DIR}/opus/celt/celt.c
+    ${INCLUDES_BASE_DIR}/opus/celt/celt_encoder.c
+    ${INCLUDES_BASE_DIR}/opus/celt/celt_decoder.c
+    ${INCLUDES_BASE_DIR}/opus/celt/cwrs.c
+    ${INCLUDES_BASE_DIR}/opus/celt/entcode.c
+    ${INCLUDES_BASE_DIR}/opus/celt/entdec.c
+    ${INCLUDES_BASE_DIR}/opus/celt/entenc.c
+    ${INCLUDES_BASE_DIR}/opus/celt/kiss_fft.c
+    ${INCLUDES_BASE_DIR}/opus/celt/laplace.c
+    ${INCLUDES_BASE_DIR}/opus/celt/mathops.c
+    ${INCLUDES_BASE_DIR}/opus/celt/mdct.c
+    ${INCLUDES_BASE_DIR}/opus/celt/modes.c
+    ${INCLUDES_BASE_DIR}/opus/celt/pitch.c
+    ${INCLUDES_BASE_DIR}/opus/celt/celt_lpc.c
+    ${INCLUDES_BASE_DIR}/opus/celt/quant_bands.c
+    ${INCLUDES_BASE_DIR}/opus/celt/rate.c
+    ${INCLUDES_BASE_DIR}/opus/celt/vq.c
+    ${INCLUDES_BASE_DIR}/opus/silk/CNG.c
+    ${INCLUDES_BASE_DIR}/opus/silk/code_signs.c
+    ${INCLUDES_BASE_DIR}/opus/silk/init_decoder.c
+    ${INCLUDES_BASE_DIR}/opus/silk/decode_core.c
+    ${INCLUDES_BASE_DIR}/opus/silk/decode_frame.c
+    ${INCLUDES_BASE_DIR}/opus/silk/decode_parameters.c
+    ${INCLUDES_BASE_DIR}/opus/silk/decode_indices.c
+    ${INCLUDES_BASE_DIR}/opus/silk/decode_pulses.c
+    ${INCLUDES_BASE_DIR}/opus/silk/decoder_set_fs.c
+    ${INCLUDES_BASE_DIR}/opus/silk/dec_API.c
+    ${INCLUDES_BASE_DIR}/opus/silk/enc_API.c
+    ${INCLUDES_BASE_DIR}/opus/silk/encode_indices.c
+    ${INCLUDES_BASE_DIR}/opus/silk/encode_pulses.c
+    ${INCLUDES_BASE_DIR}/opus/silk/gain_quant.c
+    ${INCLUDES_BASE_DIR}/opus/silk/interpolate.c
+    ${INCLUDES_BASE_DIR}/opus/silk/LP_variable_cutoff.c
+    ${INCLUDES_BASE_DIR}/opus/silk/NLSF_decode.c
+    ${INCLUDES_BASE_DIR}/opus/silk/NSQ.c
+    ${INCLUDES_BASE_DIR}/opus/silk/NSQ_del_dec.c
+    ${INCLUDES_BASE_DIR}/opus/silk/PLC.c
+    ${INCLUDES_BASE_DIR}/opus/silk/shell_coder.c
+    ${INCLUDES_BASE_DIR}/opus/silk/tables_gain.c
+    ${INCLUDES_BASE_DIR}/opus/silk/tables_LTP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/tables_NLSF_CB_NB_MB.c
+    ${INCLUDES_BASE_DIR}/opus/silk/tables_NLSF_CB_WB.c
+    ${INCLUDES_BASE_DIR}/opus/silk/tables_other.c
+    ${INCLUDES_BASE_DIR}/opus/silk/tables_pitch_lag.c
+    ${INCLUDES_BASE_DIR}/opus/silk/tables_pulses_per_block.c
+    ${INCLUDES_BASE_DIR}/opus/silk/VAD.c
+    ${INCLUDES_BASE_DIR}/opus/silk/control_audio_bandwidth.c
+    ${INCLUDES_BASE_DIR}/opus/silk/quant_LTP_gains.c
+    ${INCLUDES_BASE_DIR}/opus/silk/VQ_WMat_EC.c
+    ${INCLUDES_BASE_DIR}/opus/silk/HP_variable_cutoff.c
+    ${INCLUDES_BASE_DIR}/opus/silk/NLSF_encode.c
+    ${INCLUDES_BASE_DIR}/opus/silk/NLSF_VQ.c
+    ${INCLUDES_BASE_DIR}/opus/silk/NLSF_unpack.c
+    ${INCLUDES_BASE_DIR}/opus/silk/NLSF_del_dec_quant.c
+    ${INCLUDES_BASE_DIR}/opus/silk/process_NLSFs.c
+    ${INCLUDES_BASE_DIR}/opus/silk/stereo_LR_to_MS.c
+    ${INCLUDES_BASE_DIR}/opus/silk/stereo_MS_to_LR.c
+    ${INCLUDES_BASE_DIR}/opus/silk/check_control_input.c
+    ${INCLUDES_BASE_DIR}/opus/silk/control_SNR.c
+    ${INCLUDES_BASE_DIR}/opus/silk/init_encoder.c
+    ${INCLUDES_BASE_DIR}/opus/silk/control_codec.c
+    ${INCLUDES_BASE_DIR}/opus/silk/A2NLSF.c
+    ${INCLUDES_BASE_DIR}/opus/silk/ana_filt_bank_1.c
+    ${INCLUDES_BASE_DIR}/opus/silk/biquad_alt.c
+    ${INCLUDES_BASE_DIR}/opus/silk/bwexpander_32.c
+    ${INCLUDES_BASE_DIR}/opus/silk/bwexpander.c
+    ${INCLUDES_BASE_DIR}/opus/silk/debug.c
+    ${INCLUDES_BASE_DIR}/opus/silk/decode_pitch.c
+    ${INCLUDES_BASE_DIR}/opus/silk/inner_prod_aligned.c
+    ${INCLUDES_BASE_DIR}/opus/silk/lin2log.c
+    ${INCLUDES_BASE_DIR}/opus/silk/log2lin.c
+    ${INCLUDES_BASE_DIR}/opus/silk/LPC_analysis_filter.c
+    ${INCLUDES_BASE_DIR}/opus/silk/LPC_inv_pred_gain.c
+    ${INCLUDES_BASE_DIR}/opus/silk/table_LSF_cos.c
+    ${INCLUDES_BASE_DIR}/opus/silk/NLSF2A.c
+    ${INCLUDES_BASE_DIR}/opus/silk/NLSF_stabilize.c
+    ${INCLUDES_BASE_DIR}/opus/silk/NLSF_VQ_weights_laroia.c
+    ${INCLUDES_BASE_DIR}/opus/silk/pitch_est_tables.c
+    ${INCLUDES_BASE_DIR}/opus/silk/resampler.c
+    ${INCLUDES_BASE_DIR}/opus/silk/resampler_down2_3.c
+    ${INCLUDES_BASE_DIR}/opus/silk/resampler_down2.c
+    ${INCLUDES_BASE_DIR}/opus/silk/resampler_private_AR2.c
+    ${INCLUDES_BASE_DIR}/opus/silk/resampler_private_down_FIR.c
+    ${INCLUDES_BASE_DIR}/opus/silk/resampler_private_IIR_FIR.c
+    ${INCLUDES_BASE_DIR}/opus/silk/resampler_private_up2_HQ.c
+    ${INCLUDES_BASE_DIR}/opus/silk/resampler_rom.c
+    ${INCLUDES_BASE_DIR}/opus/silk/sigm_Q15.c
+    ${INCLUDES_BASE_DIR}/opus/silk/sort.c
+    ${INCLUDES_BASE_DIR}/opus/silk/sum_sqr_shift.c
+    ${INCLUDES_BASE_DIR}/opus/silk/stereo_decode_pred.c
+    ${INCLUDES_BASE_DIR}/opus/silk/stereo_encode_pred.c
+    ${INCLUDES_BASE_DIR}/opus/silk/stereo_find_predictor.c
+    ${INCLUDES_BASE_DIR}/opus/silk/stereo_quant_pred.c
+    ${INCLUDES_BASE_DIR}/opus/silk/LPC_fit.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/apply_sine_window_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/corrMatrix_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/encode_frame_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/find_LPC_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/find_LTP_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/find_pitch_lags_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/find_pred_coefs_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/LPC_analysis_filter_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/LTP_analysis_filter_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/LTP_scale_ctrl_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/noise_shape_analysis_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/process_gains_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/regularize_correlations_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/residual_energy_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/warped_autocorrelation_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/wrappers_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/autocorrelation_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/burg_modified_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/bwexpander_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/energy_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/inner_product_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/k2a_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/LPC_inv_pred_gain_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/pitch_analysis_core_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/scale_copy_vector_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/scale_vector_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/schur_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/silk/float/sort_FLP.c
+    ${INCLUDES_BASE_DIR}/opus/src/opus.c
+    ${INCLUDES_BASE_DIR}/opus/src/opus_decoder.c
+    ${INCLUDES_BASE_DIR}/opus/src/opus_encoder.c
+    ${INCLUDES_BASE_DIR}/opus/src/extensions.c
+    ${INCLUDES_BASE_DIR}/opus/src/opus_multistream.c
+    ${INCLUDES_BASE_DIR}/opus/src/opus_multistream_encoder.c
+    ${INCLUDES_BASE_DIR}/opus/src/opus_multistream_decoder.c
+    ${INCLUDES_BASE_DIR}/opus/src/repacketizer.c
+    ${INCLUDES_BASE_DIR}/opus/src/opus_projection_encoder.c
+    ${INCLUDES_BASE_DIR}/opus/src/opus_projection_decoder.c
+    ${INCLUDES_BASE_DIR}/opus/src/mapping_matrix.c
+    ${INCLUDES_BASE_DIR}/opus/src/analysis.c
+    ${INCLUDES_BASE_DIR}/opus/src/mlp.c
+    ${INCLUDES_BASE_DIR}/opus/src/mlp_data.c
+    ${INCLUDES_BASE_DIR}/opusfile/src/info.c
+    ${INCLUDES_BASE_DIR}/opusfile/src/internal.c
+    ${INCLUDES_BASE_DIR}/opusfile/src/opusfile.c
+    ${INCLUDES_BASE_DIR}/opusfile/src/stream.c
+    ${INCLUDES_BASE_DIR}/ogg/src/bitwise.c
+    ${INCLUDES_BASE_DIR}/ogg/src/framing.c
+)
+
+set_as_hdll(opus)
+
+target_include_directories(opus.hdll
+    PRIVATE
+    ${INCLUDES_BASE_DIR}/opus
+    ${INCLUDES_BASE_DIR}/opus/include
+    ${INCLUDES_BASE_DIR}/opus/celt
+    ${INCLUDES_BASE_DIR}/opus/silk
+    ${INCLUDES_BASE_DIR}/opus/silk/float
+    ${INCLUDES_BASE_DIR}/opusfile/include
+    ${INCLUDES_BASE_DIR}/ogg/include
+)
+
+target_compile_definitions(opus.hdll
+    PRIVATE
+    OPUS_BUILD
+    FLOATING_POINT
+    PACKAGE_VERSION="1.6.1"
+)
+
+if(MSVC)
+    target_compile_definitions(opus.hdll PRIVATE USE_ALLOCA _CRT_SECURE_NO_WARNINGS)
+else()
+    target_compile_definitions(opus.hdll PRIVATE VAR_ARRAYS HAVE_LRINTF)
+endif()
+
+target_link_libraries(opus.hdll
+    libhl
+)
+
+if(UNIX)
+    target_link_libraries(opus.hdll m)
+endif()
+
+install(
+    TARGETS
+        opus.hdll
+    DESTINATION ${HDLL_DESTINATION}
+)

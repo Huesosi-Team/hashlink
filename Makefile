@@ -6,7 +6,7 @@ INSTALL_BIN_DIR ?= $(PREFIX)/bin
 INSTALL_LIB_DIR ?= $(PREFIX)/lib
 INSTALL_INCLUDE_DIR ?= $(PREFIX)/include
 
-LIBS = $(addsuffix .hdll,fmt sdl ssl openal ui uv mysql sqlite heaps)
+LIBS = $(addsuffix .hdll,fmt sdl ssl openal opus ui uv mysql sqlite heaps)
 ARCH ?= $(shell uname -m)
 
 CFLAGS = -Wall -O3 -std=c11 -fvisibility=hidden -MMD -MP
@@ -51,6 +51,11 @@ FMT = libs/fmt/fmt.o libs/fmt/sha1.o include/mikktspace/mikktspace.o libs/fmt/mi
 SDL = libs/sdl/sdl.o libs/sdl/gl.o
 
 OPENAL = libs/openal/openal.o
+
+OPUS_CPPFLAGS = -I include/opus -I include/opus/include -I include/opus/celt -I include/opus/silk -I include/opus/silk/float -I include/opusfile/include -I include/ogg/include -DOPUS_BUILD -DFLOATING_POINT -DPACKAGE_VERSION='"1.6.1"' -DVAR_ARRAYS -DHAVE_LRINTF
+
+OPUS = libs/opus/hlopus.o \
+	include/opus/celt/bands.o include/opus/celt/celt.o include/opus/celt/celt_encoder.o include/opus/celt/celt_decoder.o include/opus/celt/cwrs.o include/opus/celt/entcode.o include/opus/celt/entdec.o include/opus/celt/entenc.o include/opus/celt/kiss_fft.o include/opus/celt/laplace.o include/opus/celt/mathops.o include/opus/celt/mdct.o include/opus/celt/modes.o include/opus/celt/pitch.o include/opus/celt/celt_lpc.o include/opus/celt/quant_bands.o include/opus/celt/rate.o include/opus/celt/vq.o include/opus/silk/CNG.o include/opus/silk/code_signs.o include/opus/silk/init_decoder.o include/opus/silk/decode_core.o include/opus/silk/decode_frame.o include/opus/silk/decode_parameters.o include/opus/silk/decode_indices.o include/opus/silk/decode_pulses.o include/opus/silk/decoder_set_fs.o include/opus/silk/dec_API.o include/opus/silk/enc_API.o include/opus/silk/encode_indices.o include/opus/silk/encode_pulses.o include/opus/silk/gain_quant.o include/opus/silk/interpolate.o include/opus/silk/LP_variable_cutoff.o include/opus/silk/NLSF_decode.o include/opus/silk/NSQ.o include/opus/silk/NSQ_del_dec.o include/opus/silk/PLC.o include/opus/silk/shell_coder.o include/opus/silk/tables_gain.o include/opus/silk/tables_LTP.o include/opus/silk/tables_NLSF_CB_NB_MB.o include/opus/silk/tables_NLSF_CB_WB.o include/opus/silk/tables_other.o include/opus/silk/tables_pitch_lag.o include/opus/silk/tables_pulses_per_block.o include/opus/silk/VAD.o include/opus/silk/control_audio_bandwidth.o include/opus/silk/quant_LTP_gains.o include/opus/silk/VQ_WMat_EC.o include/opus/silk/HP_variable_cutoff.o include/opus/silk/NLSF_encode.o include/opus/silk/NLSF_VQ.o include/opus/silk/NLSF_unpack.o include/opus/silk/NLSF_del_dec_quant.o include/opus/silk/process_NLSFs.o include/opus/silk/stereo_LR_to_MS.o include/opus/silk/stereo_MS_to_LR.o include/opus/silk/check_control_input.o include/opus/silk/control_SNR.o include/opus/silk/init_encoder.o include/opus/silk/control_codec.o include/opus/silk/A2NLSF.o include/opus/silk/ana_filt_bank_1.o include/opus/silk/biquad_alt.o include/opus/silk/bwexpander_32.o include/opus/silk/bwexpander.o include/opus/silk/debug.o include/opus/silk/decode_pitch.o include/opus/silk/inner_prod_aligned.o include/opus/silk/lin2log.o include/opus/silk/log2lin.o include/opus/silk/LPC_analysis_filter.o include/opus/silk/LPC_inv_pred_gain.o include/opus/silk/table_LSF_cos.o include/opus/silk/NLSF2A.o include/opus/silk/NLSF_stabilize.o include/opus/silk/NLSF_VQ_weights_laroia.o include/opus/silk/pitch_est_tables.o include/opus/silk/resampler.o include/opus/silk/resampler_down2_3.o include/opus/silk/resampler_down2.o include/opus/silk/resampler_private_AR2.o include/opus/silk/resampler_private_down_FIR.o include/opus/silk/resampler_private_IIR_FIR.o include/opus/silk/resampler_private_up2_HQ.o include/opus/silk/resampler_rom.o include/opus/silk/sigm_Q15.o include/opus/silk/sort.o include/opus/silk/sum_sqr_shift.o include/opus/silk/stereo_decode_pred.o include/opus/silk/stereo_encode_pred.o include/opus/silk/stereo_find_predictor.o include/opus/silk/stereo_quant_pred.o include/opus/silk/LPC_fit.o include/opus/silk/float/apply_sine_window_FLP.o include/opus/silk/float/corrMatrix_FLP.o include/opus/silk/float/encode_frame_FLP.o include/opus/silk/float/find_LPC_FLP.o include/opus/silk/float/find_LTP_FLP.o include/opus/silk/float/find_pitch_lags_FLP.o include/opus/silk/float/find_pred_coefs_FLP.o include/opus/silk/float/LPC_analysis_filter_FLP.o include/opus/silk/float/LTP_analysis_filter_FLP.o include/opus/silk/float/LTP_scale_ctrl_FLP.o include/opus/silk/float/noise_shape_analysis_FLP.o include/opus/silk/float/process_gains_FLP.o include/opus/silk/float/regularize_correlations_FLP.o include/opus/silk/float/residual_energy_FLP.o include/opus/silk/float/warped_autocorrelation_FLP.o include/opus/silk/float/wrappers_FLP.o include/opus/silk/float/autocorrelation_FLP.o include/opus/silk/float/burg_modified_FLP.o include/opus/silk/float/bwexpander_FLP.o include/opus/silk/float/energy_FLP.o include/opus/silk/float/inner_product_FLP.o include/opus/silk/float/k2a_FLP.o include/opus/silk/float/LPC_inv_pred_gain_FLP.o include/opus/silk/float/pitch_analysis_core_FLP.o include/opus/silk/float/scale_copy_vector_FLP.o include/opus/silk/float/scale_vector_FLP.o include/opus/silk/float/schur_FLP.o include/opus/silk/float/sort_FLP.o include/opus/src/opus.o include/opus/src/opus_decoder.o include/opus/src/opus_encoder.o include/opus/src/extensions.o include/opus/src/opus_multistream.o include/opus/src/opus_multistream_encoder.o include/opus/src/opus_multistream_decoder.o include/opus/src/repacketizer.o include/opus/src/opus_projection_encoder.o include/opus/src/opus_projection_decoder.o include/opus/src/mapping_matrix.o include/opus/src/analysis.o include/opus/src/mlp.o include/opus/src/mlp_data.o include/opusfile/src/info.o include/opusfile/src/internal.o include/opusfile/src/opusfile.o include/opusfile/src/stream.o include/ogg/src/bitwise.o include/ogg/src/framing.o
 
 SSL = libs/ssl/ssl.o
 
@@ -294,6 +299,10 @@ sdl.hdll: $(SDL) $(LIBHL)
 $(OPENAL): CPPFLAGS += $(OPENAL_CPPFLAGS)
 openal.hdll: $(OPENAL) $(LIBHL)
 
+$(OPUS): CPPFLAGS += $(OPUS_CPPFLAGS)
+opus_LDLIBS = -lm
+opus.hdll: $(OPUS) $(LIBHL)
+
 $(SSL): CPPFLAGS += $(SSL_CPPFLAGS)
 # force rebuild ssl.o in case we mix SSL_STATIC with normal build
 .PHONY: libs/ssl/ssl.o
@@ -391,7 +400,7 @@ codesign_osx:
 .SUFFIXES:
 .SUFFIXES: .cpp .c .o
 
-ALL_OBJS = ${STD} ${BOOT} ${RUNTIME} ${PCRE} ${HL_OBJ} ${FMT} ${SDL} ${SSL} ${OPENAL} ${UI} ${UV} ${MYSQL} ${SQLITE} ${HEAPS} ${HL_DEBUG}
+ALL_OBJS = ${STD} ${BOOT} ${RUNTIME} ${PCRE} ${HL_OBJ} ${FMT} ${SDL} ${SSL} ${OPENAL} ${OPUS} ${UI} ${UV} ${MYSQL} ${SQLITE} ${HEAPS} ${HL_DEBUG}
 DEPS = $(ALL_OBJS:.o=.d)
 
 clean_o:
