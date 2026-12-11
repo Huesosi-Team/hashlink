@@ -1,11 +1,10 @@
 # https://github.com/Homebrew/homebrew-bundle
 
 brew "cmake"
-brew "jpeg-turbo"
-brew "libpng"
 brew "sdl3"
-brew "libogg"
-brew "libvorbis"
+brew "sdl3_image"
+brew "sdl3_sound"
+brew "opus"
 brew "openal-soft"
 brew "mbedtls"
 brew "libuv"
