@@ -37,6 +37,10 @@ jobs:
           - build_system: cmake
             cmake_configuration: RelWithDebInfo
 
+          - architecture: 64
+            build_system: cmake
+            download_deps: true
+
     steps: &build-steps
     - name: "SCM Checkout"
       uses: actions/checkout@v7
@@ -44,11 +48,6 @@ jobs:
     - name: "Add msbuild to PATH"
       if: matrix.build_system == 'vs2026'
       uses: microsoft/setup-msbuild@v3
-
-    - name: "Mac homebrew workaround"
-      if: matrix.target == 'darwin'
-      run: |
-        brew unlink python && brew link --overwrite python
 
     - name: "Install: Required Dev Packages"
       run: |
@@ -249,7 +248,9 @@ jobs:
                   -DCMAKE_TOOLCHAIN_FILE=other/cmake/linux32.toolchain.cmake
                 ;;
               linux*)
-                cmake -B build -DCMAKE_BUILD_TYPE=${{ matrix.cmake_configuration }}
+                cmake -B build -DCMAKE_BUILD_TYPE=${{ matrix.cmake_configuration }} \
+                  -DFLAT_INSTALL_TREE=ON \
+                  ${{ matrix.download_deps && '-DDOWNLOAD_DEPENDENCIES=ON' || '' }}
                 ;;
             esac
 
@@ -555,7 +556,7 @@ jobs:
         include:
         - os: linux
           runner: ubuntu-24.04
-          build_system: make
+          build_system: cmake
 
         - os: linux
           architecture: arm64
@@ -576,7 +577,7 @@ jobs:
           }}
 
     - name: Install apt packages
-      if: matrix.os == 'linux'
+      if: matrix.os == 'linux' && matrix.build_system == 'make'
       run: |
         if [ ${{matrix.architecture}} == x86_32 ]; then
           sudo dpkg --add-architecture i386
@@ -649,9 +650,13 @@ jobs:
         sudo mkdir -p /usr/local/{bin,lib,include}
         sudo cp hl /usr/local/bin/
         sudo cp libhl.* *.hdll /usr/local/lib/
+        # cmake package already bundles shared third-party libs
         if [[ "${{ matrix.os }}-${{ matrix.build_system }}" == "darwin-cmake" ]]; then
           sudo cp *.dylib /usr/local/lib/
           otool -L *.hdll
+        elif [[ "${{ matrix.os }}-${{ matrix.build_system }}" == "linux-cmake" ]]; then
+          sudo cp *.so* /usr/local/lib/
+          ldd *.hdll
         fi
         sudo cp include/* /usr/local/include/
         if [[ "${{ matrix.os }}" == "linux" ]]; then
@@ -661,7 +666,7 @@ jobs:
     - name: Install binary (Windows)
       if: matrix.os == 'windows'
       run: |
-        unzip hashlink-*.zip
+        7z x hashlink-*.zip
         echo $(cygpath -w $(pwd)/hashlink-*/) >> $GITHUB_PATH
 
     - name: Check binary
@@ -789,7 +794,7 @@ jobs:
           --title "HashLink Nightly Build" \
           "darwin-cmake-64/hashlink-${short_commit}-darwin-cmake.tar.gz#hashlink-latest-darwin.tar.gz" \
           "darwin-cmake-arm64/hashlink-${short_commit}-darwin-arm64-cmake.tar.gz#hashlink-latest-darwin-arm64.tar.gz" \
-          "linux-make-64/hashlink-${short_commit}-linux-amd64.tar.gz#hashlink-latest-linux-amd64.tar.gz" \
+          "linux-cmake-64/hashlink-${short_commit}-linux-amd64-cmake.tar.gz#hashlink-latest-linux-amd64.tar.gz" \
           "linux-make-arm64/hashlink-${short_commit}-linux-arm64.tar.gz#hashlink-latest-linux-arm64.tar.gz" \
           "windows-vs2026-64/hashlink-${short_commit}-win64.zip#hashlink-latest-win64.zip" \
           "windows-cmake-mingw-64/hashlink-${short_commit}-win64-cmake-mingw.zip#hashlink-latest-win64-mingw.zip"

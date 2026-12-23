@@ -167,7 +167,7 @@ typedef enum {
 	MOVSX16,
 	CMP16,
 	TEST16,
-	// prefetchs
+	// prefetches
 	PREFETCHT0,
 	PREFETCHT1,
 	PREFETCHT2,
@@ -302,7 +302,7 @@ static opform OP_FORMS[] = {
 	{ "MOVSX16", LONG_OP(0x0FBF) },
 	{ "CMP16", OP16(0x3B), OP16(0x39) },
 	{ "TEST16", OP16(0x85) },
-	// prefetchs
+	// prefetches
 	{ "PREFETCHT0", FLAG_DEF64, LONG_RM(0x0F18,1) },
 	{ "PREFETCHT1", FLAG_DEF64, LONG_RM(0x0F18,2) },
 	{ "PREFETCHT2", FLAG_DEF64, LONG_RM(0x0F18,3) },
@@ -1033,22 +1033,16 @@ static void emit_anyop( code_ctx *ctx, hl_op op, ereg out, ereg a, ereg b, emit_
 		return;
 	case ONeg:
 		if( IS_FLOAT(mode) ) {
-			if( cpu_avx ) {
-				ereg z = get_tmp(mode);
-				ereg d = IS_REG(out) ? out : z;
-				emit_vex(ctx, mode == M_F32 ? XORPS : XORPD, z, z, z);
-				emit_vex(ctx, mode == M_F32 ? SUBSS : SUBSD, d, z, a);
-				if( d != out ) emit_mov(ctx, out, d, mode);
-				return;
-			}
-			if( out != a && IS_REG(out) ) {
-				EMIT(mode == M_F32 ? XORPS : XORPD, out, out, mode);
-				EMIT(mode == M_F32 ? SUBSS : SUBSD, out, a, mode);
-			} else {
+			// xor the sign bit
+			emit_mode imode = mode == M_F32 ? M_I32 : M_PTR;
+			emit_mov(ctx, out, a, mode);
+			emit_ext(ctx, _MOV, RTMP, VAL_CONST, imode, mode == M_F32 ? 0x80000000 : 0x8000000000000000);
+			if( IS_REG(out) ) {
 				ereg tmp = get_tmp(mode);
-				EMIT(mode == M_F32 ? XORPS : XORPD, tmp, tmp, mode);
-				EMIT(mode == M_F32 ? SUBSS : SUBSD, tmp, a, mode);
-				EMIT(mode == M_F32 ? MOVSS : MOVSD, out, tmp, mode);
+				EMIT(MOVQ, tmp, RTMP, M_PTR);
+				EMIT(mode == M_F32 ? XORPS : XORPD, out, tmp, mode);
+			} else {
+				EMIT(XOR, out, RTMP, imode);
 			}
 			return;
 		}
